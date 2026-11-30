@@ -113,7 +113,7 @@ export default function App() {
       await new Promise((r) => setTimeout(r, 60))
 
       const opt = {
-        margin: [72, 72, 72, 72],
+        margin: [72, 65, 72, 65],
         filename: 'Nagaraj_R_Senior_Software_Engineer_Resume.pdf',
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: {
@@ -193,7 +193,7 @@ export default function App() {
     {
       category: 'Backend Development',
       badge: 'APIs, Streaming & In-Memory Caching',
-      skills: ['Node.js', 'Express.js', 'REST APIs', 'Microservices', 'Redis', 'Apache Kafka', 'Elasticsearch'],
+      skills: ['Node.js', 'Next.js', 'Express.js', 'REST APIs', 'Microservices', 'Redis', 'Apache Kafka', 'Elasticsearch'],
       icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
@@ -218,7 +218,7 @@ export default function App() {
     {
       category: 'Cloud & DevOps',
       badge: 'Cloud Infrastructure & CI/CD Pipelines',
-      skills: ['AWS', 'Firebase', 'Docker', 'Git', 'CI/CD'],
+      skills: ['AWS', 'Firebase', 'Docker', 'kubernetes', 'Git', 'CI/CD'],
       icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
@@ -269,12 +269,12 @@ export default function App() {
       period: 'June 2024 – April 2025',
       duration: '11 mos',
       highlights: [
-        'Architected and delivered high-availability enterprise web modules using React.js, Angular, and Node.js for Philips.',
+        'Architected and delivered high-availability enterprise web modules using React.js, Angular, Next.js and Node.js for Philips.',
         'Optimized MongoDB aggregation queries and Express REST APIs to reduce data latency.',
         'Engineered a reusable React component library, boosting UI consistency and delivery speed across sprint teams.',
         'Maintained high code quality through active peer code reviews and clean architecture standards.'
       ],
-      tags: ['Enterprise Web', 'Angular', 'React.js', 'Node.js', 'MongoDB', 'REST APIs', 'Agile']
+      tags: ['Enterprise Web', 'Angular', 'React.js', 'Next.js', 'Node.js', 'MongoDB', 'REST APIs', 'Agile']
     },
     {
       role: 'Software Development Engineer G II',
@@ -283,7 +283,7 @@ export default function App() {
       duration: '4 yrs 7 mos',
       highlights: [
         'Developed core VPlayed OTT streaming features including custom video player controls, subtitles, audio track switching, and live broadcasting.',
-        'Built event-driven microservices with Node.js and Apache Kafka for user authentication, licensing, and automated subscriptions.',
+        'Built event-driven microservices with Node.js, Next.js and Apache Kafka for user authentication, licensing, and automated subscriptions.',
         'Integrated Redis caching and Elasticsearch to handle high-traffic content discovery with sub-10ms response times.',
         'Configured cloud infrastructure on AWS and implemented multi-currency payment gateways (Stripe, PayPal, Razorpay).'
       ],
@@ -308,11 +308,11 @@ export default function App() {
       title: 'VPlayed – OTT Streaming Platform',
       client: 'Contus Tech | 4+ Years',
       tagline: 'Enterprise SaaS-based OTT platform enabling broadcasters and content owners to manage, stream, and monetize live and on-demand video content.',
-      technologies: ['React.js', 'Angular', 'Node.js', 'Express.js', 'MongoDB', 'AWS', 'Redis', 'Kafka', 'Elasticsearch'],
+      technologies: ['React.js', 'Angular', 'Node.js', 'Next.js', 'Express.js', 'MongoDB', 'AWS', 'Redis', 'Kafka', 'Elasticsearch'],
       badge: 'OTT & Microservices',
       highlights: [
         'Developed scalable OTT modules including content management, video workflows, subscriptions, and user management.',
-        'Built backend services and REST APIs using Node.js and Express.js with microservices architecture.',
+        'Built backend services and REST APIs using Node.js, Next.js, and Express.js with microservices architecture.',
         'Integrated AWS media services, payment gateways, caching, and search solutions to improve platform scalability.'
       ]
     },
@@ -320,7 +320,7 @@ export default function App() {
       title: 'Digital Twin Coil – Philips Healthcare',
       client: 'Philips Healthcare',
       tagline: 'Enterprise healthcare analytics platform for monitoring MRI coil performance and operational insights.',
-      technologies: ['Angular', 'React.js', 'Redux', 'Node.js', 'Express.js', 'MongoDB', 'Vertica'],
+      technologies: ['Angular', 'React.js', 'Redux', 'Node.js', 'Next.js', 'Nest.js', 'Express.js', 'MongoDB', 'Vertica'],
       badge: 'Healthcare Analytics',
       highlights: [
         'Developed interactive dashboards to visualize healthcare equipment performance and analytics data.',
@@ -332,7 +332,7 @@ export default function App() {
       title: 'Daily Management Board – Philips Healthcare',
       client: 'Philips Healthcare',
       tagline: 'Enterprise KPI management platform used for tracking operational metrics and business performance.',
-      technologies: ['Angular', 'React.js', 'Redux', 'Node.js', 'Express.js', 'MongoDB'],
+      technologies: ['Angular', 'React.js', 'Redux', 'Node.js', 'Next.js', 'Express.js', 'MongoDB'],
       badge: 'Operational Telemetry & KPIs',
       highlights: [
         'Developed KPI dashboards with data visualization and reporting capabilities.',
@@ -344,7 +344,7 @@ export default function App() {
       title: 'Kripalunidhi (JKP) – Spiritual Content Platform',
       client: 'Spiritual Content Platform',
       tagline: 'Subscription-based content streaming platform supporting digital content delivery.',
-      technologies: ['Angular', 'React.js', 'Redux', 'Node.js', 'Express.js', 'MongoDB', 'AWS S3'],
+      technologies: ['Angular', 'React.js', 'Redux', 'Node.js', 'Next.js', 'Express.js', 'MongoDB', 'AWS S3'],
       badge: 'Digital Content Delivery',
       highlights: [
         'Developed responsive web applications for users and administrators.',
@@ -689,7 +689,7 @@ export default function App() {
 
               <div className="summary-body">
                 <p className="summary-paragraph">
-                  <strong>Senior MERN/MEAN Stack Developer</strong> with <strong>6+ years</strong> of experience building scalable web applications, <strong>OTT platforms</strong>, and enterprise solutions using <strong>Angular</strong>, <strong>React.js</strong>, <strong>Node.js</strong>, <strong>Express.js</strong>, and <strong>MongoDB</strong>. Experienced in designing <strong>REST APIs</strong>, <strong>microservices</strong>, and real-time applications. Strong problem-solving skills with hands-on experience in debugging, troubleshooting, root cause analysis, production issue resolution, and hotfix implementation. Strong background in product development, performance optimization, and delivering reliable applications using modern engineering practices.
+                  <strong>Senior MERN/MEAN Stack Developer</strong> with <strong>6+ years</strong> of experience building scalable web applications, <strong>OTT platforms</strong>, and enterprise solutions using <strong>Angular</strong>, <strong>React.js</strong>, <strong>Node.js</strong>, <strong>Next.js</strong>, <strong>Nest.js</strong>, <strong>Express.js</strong>, and <strong>MongoDB</strong>. Experienced in designing <strong>REST APIs</strong>, <strong>microservices</strong>, <strong>JWT/OAuth, Authentication, Authorization</strong> and real-time applications. Strong problem-solving skills with hands-on experience in debugging, troubleshooting, root cause analysis, production issue resolution, and hotfix implementation. Strong background in product development, performance optimization, and delivering reliable applications using modern engineering practices.
                 </p>
               </div>
             </section>
@@ -1251,7 +1251,7 @@ export default function App() {
             <section className="resume-section">
               <h2 className="resume-section-heading">PROFESSIONAL SUMMARY</h2>
               <p className="resume-summary-text">
-                Senior MERN/MEAN Stack Developer with 6+ years of experience building scalable web applications, OTT platforms, and enterprise solutions using Angular, React.js, Node.js, Express.js, and MongoDB. Experienced in designing REST APIs, microservices, and real-time applications. Strong problem-solving skills with hands-on experience in debugging, troubleshooting, root cause analysis, production issue resolution, and hotfix implementation. Strong background in product development, performance optimization, and delivering reliable applications using modern engineering practices.
+                Senior MERN/MEAN Stack Developer with 6+ years of experience building scalable web applications, OTT platforms, and enterprise solutions using Angular, React.js, Node.js, Next.js, Nest.js, Express.js, and MongoDB. Experienced in designing REST APIs, microservices, JWT/OAuth, Authentication, Authorization and real-time applications. Strong problem-solving skills with hands-on experience in debugging, troubleshooting, root cause analysis, production issue resolution, and hotfix implementation. Strong background in product development, performance optimization, and delivering reliable applications using modern engineering practices.
               </p>
             </section>
 
@@ -1271,7 +1271,7 @@ export default function App() {
                 </div>
                 <div className="resume-skill-line">
                   <strong className="resume-skill-label">Backend Development:</strong>
-                  <span className="resume-skill-val">Node.js, Express.js, REST APIs, Microservices, Redis, Apache Kafka, Elasticsearch</span>
+                  <span className="resume-skill-val">Node.js, Next.js, Express.js, REST APIs, Microservices, Redis, Apache Kafka, Elasticsearch</span>
                 </div>
                 <div className="resume-skill-line">
                   <strong className="resume-skill-label">Databases:</strong>
@@ -1279,7 +1279,7 @@ export default function App() {
                 </div>
                 <div className="resume-skill-line">
                   <strong className="resume-skill-label">Cloud & DevOps:</strong>
-                  <span className="resume-skill-val">AWS, Firebase, Docker, Git, CI/CD</span>
+                  <span className="resume-skill-val">AWS, Firebase, Docker, kubernetes, Git, CI/CD</span>
                 </div>
                 <div className="resume-skill-line">
                   <strong className="resume-skill-label">Testing & Code Quality:</strong>
