@@ -1,0 +1,109 @@
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  min-width: 11.5rem;
+  z-index: var(--z-dropdown);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  padding: var(--space-1-5);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu {
+    animation: dropdownIn 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.align-left {
+  left: 0;
+  transform-origin: top left;
+}
+
+.align-right {
+  right: 0;
+  transform-origin: top right;
+}
+
+.item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2-5);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-text-secondary);
+  text-align: left;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.itemContent {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  min-width: 0;
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.item:hover:not(:disabled) {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.itemActive {
+  background-color: color-mix(in srgb, var(--color-accent) 9%, var(--color-bg-secondary));
+  color: var(--color-text-primary);
+  font-weight: var(--font-semibold);
+}
+
+.itemActive:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-accent) 13%, var(--color-bg-secondary));
+}
+
+.item:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.danger {
+  color: var(--color-error-dark);
+}
