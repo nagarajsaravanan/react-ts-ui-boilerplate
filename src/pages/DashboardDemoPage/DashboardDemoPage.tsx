@@ -105,7 +105,7 @@ const SIDEBAR_GROUPS: SidebarGroup[] = [
     items: [
       { label: 'Documentation', href: '/docs' },
       { label: 'Login Flow', href: '/login' },
-      { label: 'Portfolio Home (/)', href: '/' },
+      { label: 'Root Canvas (/)', href: '/' },
     ],
   },
 ]

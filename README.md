@@ -1,75 +1,78 @@
-# React + TypeScript + Vite
+# React + TypeScript + Vite UI Boilerplate
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A free, zero-runtime **React 19 + TypeScript + Vite 8** starter template featuring a 4-palette Light/Dark CSS custom-property design system, 23 accessible UI primitives, 12 responsive layout shells, custom hooks, global contexts, a typed API client, live Website & Dashboard demos, and a built-in Markdown `/docs` portal.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Zero Runtime CSS Overhead**: Pure CSS Modules + CSS custom properties (`src/styles/variables.css`) with modern CSS reset (`src/index.css`).
+- **4 Executive Color Themes + Light/Dark Mode**: **Obsidian** *(default monochrome)*, **Indigo**, **Cobalt**, and **Emerald**, persisted via `ThemeProvider` and controlled by `ThemeSwitcher`.
+- **12 Layout Primitives**: `MainLayout`, `AuthLayout`, `Header`, `Sidebar`, `Footer`, `AnnouncementBanner`, `HeroBanner`, `Container`, `Section`, `Stack`, `Grid`, `Divider`.
+- **23 Accessible UI Components**: `Alert`, `Avatar`, `Badge`, `Breadcrumb`, `Button`, `Card`, `Checkbox`, `Dropdown`, `EmptyState`, `Input`, `Modal`, `Pagination`, `Radio`, `RadioGroup`, `Select`, `Skeleton`, `Spinner`, `Switch`, `Table`, `Tabs`, `Textarea`, `Toast`, `Tooltip`, `Typography`.
+- **Hooks, Contexts & Typed Services**: `useDebounce`, `useFetch`, `useLocalStorage`, `useMediaQuery`, `useToggle`, `useClickOutside`, `ThemeProvider`, `ToastProvider`, `AuthProvider`, `ErrorBoundary`, and `apiClient`.
+- **Lazy Route Code-Splitting**: Eager `/` root canvas with `React.lazy()` + `<Suspense>` splitting for `/demo/*`, `/docs/*`, and `/login`.
+- **Integrated Markdown Docs (`/docs`)**: Interactive component & architecture documentation powered by `react-markdown` and `remark-gfm`.
 
-## React Compiler
+## Quick Start
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+# 1. Clone the repository
+git clone https://github.com/nagarajsaravanan/react-ts-ui-boilerplate.git
+cd react-ts-ui-boilerplate
 
-## Expanding the ESLint configuration
+# 2. Install dependencies
+npm install
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# 3. Configure environment variables (optional)
+cp .env.example .env
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+# 4. Start development server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Start Vite dev server with HMR |
+| `npm run build` | Type-check (`tsc -b`) and build production bundle into `dist/` |
+| `npm run lint` | Run ESLint across `.ts` and `.tsx` files |
+| `npm run preview` | Preview the built `dist/` bundle locally |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Routes
 
+| Route | Description |
+| :--- | :--- |
+| `/` | Clean starter root canvas (`src/pages/HomePage/HomePage.tsx`) |
+| `/demo` | Interactive hub linking to Website Demo, Dashboard Demo, and Docs |
+| `/demo/website` | Full marketing/product site example (`HeroBanner`, `Tabs`, blueprints, FAQ) |
+| `/demo/dashboard` | App workspace example (`Sidebar`, search/filter `Table`, `Pagination`, `Modal`) |
+| `/docs` | Self-hosted Markdown documentation viewer |
+| `/login` | Demo authentication view using `AuthLayout` and `AuthProvider` |
+
+## Project Structure
+
+```text
+├── index.html
+├── vite.config.ts
+├── tsconfig.app.json
+└── src/
+    ├── components/
+    │   ├── ErrorBoundary/          # Global React error fallback
+    │   ├── ThemeSwitcher/          # Header palette & Light/Dark pill control
+    │   ├── layout/                 # MainLayout, Header, Sidebar, HeroBanner, Grid, Stack...
+    │   └── ui/                     # 23 reusable UI primitives
+    ├── config/                     # Typed env wrapper (@/config/env)
+    ├── context/                    # ThemeProvider, ToastProvider, AuthProvider
+    ├── docs/                       # Markdown documentation files served at /docs
+    ├── hooks/                      # Reusable React hooks
+    ├── pages/                      # HomePage, DemoHubPage, WebsiteDemoPage, DashboardDemoPage, LoginPage, DocsPage
+    ├── routes/                     # Lazy code-split AppRouter & ProtectedRoute
+    ├── services/                   # Typed fetch apiClient & ApiError
+    ├── styles/variables.css        # Theme palettes, typography, spacing, shadows, breakpoints
+    ├── types/                      # Shared TypeScript interfaces
+    └── utils/                      # Helper utilities (cn, formatting, storage)
 ```
+
+## License
+
+[MIT](./LICENSE)

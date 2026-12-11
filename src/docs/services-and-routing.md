@@ -59,7 +59,7 @@ Client-side routing uses `react-router-dom` inside `src/routes/AppRouter.tsx`, w
 
 | Route | Component | Purpose |
 | :--- | :--- | :--- |
-| `/` | `HomePage` | Portfolio page composed from `src/data/portfolio.ts` and `src/pages/HomePage/sections/` |
+| `/` | `HomePage` | Clean starter root canvas (`src/pages/HomePage/HomePage.tsx`) |
 | `/demo` | `DemoHubPage` | Launcher with options for Website Demo, Dashboard Demo, and Docs |
 | `/demo/website` | `WebsiteDemoPage` | User-facing frontend demo (`AnnouncementBanner`, `HeroBanner`, `Section`) |
 | `/demo/dashboard` | `DashboardDemoPage` | App workspace demo (`Sidebar`, `Table`, `Tabs`, `Modal`, `Toast`) |

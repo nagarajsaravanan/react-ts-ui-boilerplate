@@ -120,7 +120,7 @@ import {
 - **Props**: `src?`, `alt?`, `name?`, `size?: 'sm' | 'md' | 'lg'` (`'md'`).
 
 ```tsx
-<Avatar name="Nagaraj R" size="md" />
+<Avatar name="Alex Rivera" size="md" />
 ```
 
 ---

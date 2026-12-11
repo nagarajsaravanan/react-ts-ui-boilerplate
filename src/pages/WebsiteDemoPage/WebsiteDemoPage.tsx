@@ -27,13 +27,14 @@ import { env } from '@/config/env'
 import { useToast } from '@/context'
 import styles from './WebsiteDemoPage.module.css'
 
-const CLI_SNIPPET = 'git clone <your-repo-url> my-app && npm install && npm run dev'
+const REPO_CLONE_URL = 'https://github.com/nagarajsaravanan/react-ts-ui-boilerplate.git'
+const CLI_SNIPPET = `git clone ${REPO_CLONE_URL} && cd react-ts-ui-boilerplate && npm install && npm run dev`
 
 const PROOF_METRICS = [
-  { value: '23', label: 'Accessible UI Primitives', tag: 'Zero Lock-In' },
-  { value: '12', label: 'Responsive Layout Shells', tag: 'Mobile-First' },
-  { value: '4', label: 'Built-In Color Themes', tag: 'Light & Dark' },
-  { value: '< 100 kB', label: 'Gzipped Landing Chunk', tag: 'Lazy Split' },
+  { value: '23', label: 'Accessible UI Primitives' },
+  { value: '12', label: 'Responsive Layout Shells' },
+  { value: '4', label: 'Built-In Color Themes' },
+  { value: '< 100 kB', label: 'Gzipped Landing Chunk' },
 ]
 
 const CAPABILITY_GROUPS = [
@@ -46,7 +47,7 @@ const CAPABILITY_GROUPS = [
         title: 'Accessible Form Controls',
         badge: 'ARIA Ready',
         description:
-          'Typed Input, Select, Textarea, Checkbox, RadioGroup, and Switch components wired with matching label IDs and error states.',
+          'Typed Input, Select, Textarea, Checkbox, RadioGroup, and Switch components wired with matching label IDs and validation states.',
       },
       {
         title: 'Overlays & Feedback',
@@ -58,7 +59,7 @@ const CAPABILITY_GROUPS = [
         title: 'Data Display Primitives',
         badge: 'Scalable',
         description:
-          'Generic typed Table sorting/rendering, Skeleton loaders, Pagination, EmptyState placeholders, and Badge variants.',
+          'Generic typed Table rendering, Skeleton loaders, Pagination, EmptyState placeholders, and Badge variants.',
       },
     ],
   },
@@ -77,13 +78,13 @@ const CAPABILITY_GROUPS = [
         title: 'Pure CSS Custom Properties',
         badge: 'Zero Runtime',
         description:
-          'One variables.css source controls typography, 4px spacing scale, shadows, radii, and dark mode without JS overhead.',
+          'One variables.css file controls typography, 4px spacing scale, shadows, radii, and dark mode without JS overhead.',
       },
       {
         title: 'ThemeSwitcher Ready',
         badge: 'Persisted',
         description:
-          'Header-ready palette & Light/Dark switcher automatically synced to localStorage via ThemeProvider.',
+          'Header-ready palette and Light/Dark pill switcher automatically synced to localStorage via ThemeProvider.',
       },
     ],
   },
@@ -116,15 +117,15 @@ const CAPABILITY_GROUPS = [
 
 const INCLUDED_BLUEPRINTS = [
   {
-    name: 'Marketing & Product Shell',
-    badge: 'Free • Included',
+    name: 'Marketing Shell',
+    badge: 'Free',
     path: 'src/pages/WebsiteDemoPage/',
     description:
       'Full-bleed landing layout with HeroBanner, AnnouncementBanner, alternating Section bands, Tabs, and responsive Footer.',
     features: [
       'Sticky blurred Header with mobile drawer',
       'Section anchor scroll-margin clearance',
-      'Interactive feature tabs & newsletter validation',
+      'Interactive feature tabs & FAQ accordion',
       'Clean CSS Modules with Light & Dark support',
     ],
     ctaLabel: 'View Layout Docs',
@@ -132,8 +133,8 @@ const INCLUDED_BLUEPRINTS = [
     highlighted: false,
   },
   {
-    name: 'SaaS Dashboard Workspace',
-    badge: 'Free • Included',
+    name: 'Dashboard Workspace',
+    badge: 'Free',
     path: 'src/pages/DashboardDemoPage/',
     description:
       'App workspace shell combining collapsible Sidebar navigation, typed Table views, Modals, Toasts, and Auth guards.',
@@ -148,8 +149,8 @@ const INCLUDED_BLUEPRINTS = [
     highlighted: true,
   },
   {
-    name: 'Built-In Markdown /docs',
-    badge: 'Free • Included',
+    name: 'Markdown /docs',
+    badge: 'Free',
     path: 'src/pages/DocsPage/',
     description:
       'Self-hosted engineering portal rendering Markdown guides for tokens, hooks, routing, and UI component props.',
@@ -190,7 +191,7 @@ const FAQS = [
   {
     question: 'Is this boilerplate completely free to use?',
     answer:
-      'Yes — 100% free for personal, open-source, and commercial React projects with zero paywalls, licenses to purchase, or external UI library lock-in.',
+      'Yes — 100% MIT open-source and free for personal and commercial React projects with zero paywalls or external UI library lock-in.',
   },
   {
     question: 'Why CSS Modules + CSS Variables instead of Tailwind or CSS-in-JS?',
@@ -229,7 +230,7 @@ export function WebsiteDemoPage() {
       await navigator.clipboard.writeText(CLI_SNIPPET)
       showToast({
         title: 'Setup command copied',
-        message: CLI_SNIPPET,
+        message: 'Ready to paste into your terminal.',
         variant: 'success',
       })
     } catch {
@@ -262,10 +263,17 @@ export function WebsiteDemoPage() {
     count: group.count,
     content: (
       <Grid columns={3} gap="lg">
-        {group.cards.map((card) => (
+        {group.cards.map((card, index) => (
           <Card key={card.title} interactive elevated>
             <CardHeader>
-              <Heading level={5}>{card.title}</Heading>
+              <Stack direction="row" align="center" gap="sm">
+                <span className={styles.featureIcon} aria-hidden="true">
+                  <Text as="span" size="xs" weight="bold">
+                    0{index + 1}
+                  </Text>
+                </span>
+                <Heading level={5}>{card.title}</Heading>
+              </Stack>
               <Badge variant="outline">{card.badge}</Badge>
             </CardHeader>
             <CardBody>
@@ -358,62 +366,65 @@ export function WebsiteDemoPage() {
           </>
         }
         aside={
-          <Card elevated>
-            <CardHeader>
-              <Heading level={5}>Quick Start Setup</Heading>
-              <Badge variant="solid">Ready in 30s</Badge>
-            </CardHeader>
-            <CardBody>
-              <Stack gap="md">
-                <div className={styles.cliBox}>
-                  <code className={styles.cliCommand}>{CLI_SNIPPET}</code>
-                  <Button variant="secondary" size="sm" onClick={() => void handleCopyCli()}>
-                    Copy
-                  </Button>
-                </div>
-
-                <div className={styles.statGrid}>
-                  <div className={styles.statTile}>
-                    <div className={styles.statValue}>23+</div>
-                    <Text size="xs" tone="secondary">
-                      Accessible UI Components
-                    </Text>
-                  </div>
-                  <div className={styles.statTile}>
-                    <div className={styles.statValue}>0 kB</div>
-                    <Text size="xs" tone="secondary">
-                      CSS-in-JS Runtime Cost
-                    </Text>
-                  </div>
-                </div>
-
-                <Text size="xs" tone="muted">
-                  Includes strict ESLint + TypeScript config, lazy route splitting, and instant light/dark palette switching.
-                </Text>
+          <Card elevated className={styles.terminalCard}>
+            <div className={styles.terminalBar}>
+              <Stack direction="row" align="center" gap="sm">
+                <span className={styles.terminalDots} aria-hidden="true">
+                  <span className={styles.dot} />
+                  <span className={styles.dot} />
+                  <span className={styles.dot} />
+                </span>
+                <span className={styles.terminalTitle}>quick-start</span>
               </Stack>
-            </CardBody>
+              <Button variant="secondary" size="sm" onClick={() => void handleCopyCli()}>
+                Copy
+              </Button>
+            </div>
+
+            <div className={styles.terminalBody}>
+              <div className={styles.terminalLine}>
+                <span className={styles.prompt}>$</span>
+                <span>git clone {REPO_CLONE_URL}</span>
+              </div>
+              <div className={styles.terminalLine}>
+                <span className={styles.prompt}>$</span>
+                <span>cd react-ts-ui-boilerplate</span>
+              </div>
+              <div className={styles.terminalLine}>
+                <span className={styles.prompt}>$</span>
+                <span>npm install &amp;&amp; npm run dev</span>
+              </div>
+            </div>
+
+            <div className={styles.terminalStats}>
+              <div className={styles.statTile}>
+                <div className={styles.statValue}>23+</div>
+                <Text size="xs" tone="secondary">
+                  Accessible UI Components
+                </Text>
+              </div>
+              <div className={styles.statTile}>
+                <div className={styles.statValue}>0 kB</div>
+                <Text size="xs" tone="secondary">
+                  CSS-in-JS Runtime Cost
+                </Text>
+              </div>
+            </div>
           </Card>
         }
       />
 
       <Section spacing="md" surface="primary">
-        <Grid columns={4} gap="md">
+        <div className={styles.metricsStrip}>
           {PROOF_METRICS.map((metric) => (
-            <Card key={metric.label}>
-              <CardBody>
-                <Stack gap="xs">
-                  <Stack direction="row" justify="between" align="center" gap="sm">
-                    <span className={styles.metricValue}>{metric.value}</span>
-                    <Badge variant="outline">{metric.tag}</Badge>
-                  </Stack>
-                  <Text size="sm" tone="secondary">
-                    {metric.label}
-                  </Text>
-                </Stack>
-              </CardBody>
-            </Card>
+            <div key={metric.label} className={styles.metricCell}>
+              <span className={styles.metricValue}>{metric.value}</span>
+              <Text size="sm" tone="secondary">
+                {metric.label}
+              </Text>
+            </div>
           ))}
-        </Grid>
+        </div>
       </Section>
 
       <Divider spacing="none" />
@@ -437,13 +448,13 @@ export function WebsiteDemoPage() {
         <Stack gap="lg">
           <div className={styles.sectionHeader}>
             <Stack gap="xs">
-              <Heading level={2}>Three Starter Blueprints, All Free Out of the Box</Heading>
+              <Heading level={2}>Three Starter Blueprints, Free Out of the Box</Heading>
               <Text size="sm" tone="secondary">
                 Every layout shell, demo workspace, and documentation route is included directly in the repository.
               </Text>
             </Stack>
             <Badge variant="success" className={styles.fitContent}>
-              100% Free Forever
+              MIT Open Source
             </Badge>
           </div>
 
@@ -466,7 +477,7 @@ export function WebsiteDemoPage() {
                     gap="sm"
                     className={styles.wideRow}
                   >
-                    <Heading level={4}>{blueprint.name}</Heading>
+                    <Heading level={5}>{blueprint.name}</Heading>
                     <Badge variant={blueprint.highlighted ? 'solid' : 'outline'}>
                       {blueprint.badge}
                     </Badge>
@@ -474,9 +485,7 @@ export function WebsiteDemoPage() {
                 </CardHeader>
                 <CardBody>
                   <Stack gap="md">
-                    <Text size="xs" tone="muted">
-                      <code>{blueprint.path}</code>
-                    </Text>
+                    <span className={styles.pathBadge}>{blueprint.path}</span>
 
                     <Text size="sm" tone="secondary">
                       {blueprint.description}
@@ -535,22 +544,20 @@ export function WebsiteDemoPage() {
 
           <Grid columns={3} gap="lg">
             {TESTIMONIALS.map((item) => (
-              <Card key={item.name} elevated>
-                <CardBody>
-                  <Stack gap="md">
-                    <Text size="sm" tone="secondary">
-                      “{item.quote}”
-                    </Text>
-                    <Stack direction="row" gap="sm" align="center">
-                      <Avatar name={item.name} size="sm" />
-                      <Stack gap="none">
-                        <Text size="sm" weight="semibold">
-                          {item.name}
-                        </Text>
-                        <Text size="xs" tone="muted">
-                          {item.role}
-                        </Text>
-                      </Stack>
+              <Card key={item.name} elevated className={styles.testimonialCard}>
+                <CardBody className={styles.testimonialInner}>
+                  <Text size="sm" tone="secondary">
+                    “{item.quote}”
+                  </Text>
+                  <Stack direction="row" gap="sm" align="center">
+                    <Avatar name={item.name} size="sm" />
+                    <Stack gap="none">
+                      <Text size="sm" weight="semibold">
+                        {item.name}
+                      </Text>
+                      <Text size="xs" tone="muted">
+                        {item.role}
+                      </Text>
                     </Stack>
                   </Stack>
                 </CardBody>
@@ -571,33 +578,48 @@ export function WebsiteDemoPage() {
             </Text>
           </Stack>
 
-          <Grid columns={2} gap="lg">
-            {FAQS.map((faq) => (
-              <Card key={faq.question}>
-                <CardHeader>
-                  <Heading level={5}>{faq.question}</Heading>
-                </CardHeader>
-                <CardBody>
-                  <Text size="sm" tone="secondary">
-                    {faq.answer}
-                  </Text>
-                </CardBody>
-              </Card>
-            ))}
-          </Grid>
+          <div className={styles.faqLayout}>
+            <div className={styles.faqList}>
+              {FAQS.map((faq, index) => (
+                <details key={faq.question} className={styles.faqItem} open={index === 0}>
+                  <summary className={styles.faqSummary}>
+                    <span>{faq.question}</span>
+                    <svg
+                      className={styles.faqChevron}
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </summary>
+                  <div className={styles.faqAnswer}>
+                    <Text size="sm" tone="secondary">
+                      {faq.answer}
+                    </Text>
+                  </div>
+                </details>
+              ))}
+            </div>
 
-          <Card elevated className={styles.newsletterCard}>
-            <CardBody>
-              <Stack gap="md">
-                <Stack gap="xs">
-                  <Heading level={4}>Follow boilerplate updates</Heading>
+            <Card elevated className={styles.newsletterCard}>
+              <CardHeader>
+                <Heading level={5}>Follow Boilerplate Releases</Heading>
+                <Badge variant="outline">Changelog</Badge>
+              </CardHeader>
+              <CardBody>
+                <Stack gap="md">
                   <Text size="sm" tone="secondary">
-                    Get release notes when new UI primitives, dashboard templates, and Vite upgrades ship.
+                    Get notified when new UI primitives, dashboard templates, and Vite updates land.
                   </Text>
-                </Stack>
 
-                <form className={styles.newsletterForm} onSubmit={handleNewsletterSubmit} noValidate>
-                  <div className={styles.newsletterInputWrap}>
+                  <form className={styles.newsletterForm} onSubmit={handleNewsletterSubmit} noValidate>
                     <Input
                       type="email"
                       placeholder="you@company.com"
@@ -609,14 +631,14 @@ export function WebsiteDemoPage() {
                       }}
                       aria-label="Work email address"
                     />
-                  </div>
-                  <Button type="submit" size="md">
-                    Subscribe
-                  </Button>
-                </form>
-              </Stack>
-            </CardBody>
-          </Card>
+                    <Button type="submit" size="md" fullWidth>
+                      Subscribe for Updates
+                    </Button>
+                  </form>
+                </Stack>
+              </CardBody>
+            </Card>
+          </div>
         </Stack>
       </Section>
 

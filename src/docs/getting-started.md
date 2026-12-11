@@ -10,7 +10,7 @@ Starting a React project from scratch usually means spending hours re-building C
 
 This boilerplate gives you:
 - **Zero UI library lock-in**: Every component lives inside `src/components/` using clean **CSS Modules** + **CSS Custom Properties**—no Tailwind or heavy runtime CSS-in-JS required.
-- **Modular Portfolio & Reference Routes**: `/` (`HomePage.tsx`) renders the portfolio using typed data (`src/data/portfolio.ts`) and modular sections (`src/pages/HomePage/sections/`), while `/demo/website`, `/demo/dashboard`, and `/docs` stay cleanly separated as interactive references.
+- **Clean Blank Slate**: `/` (`HomePage.tsx`) stays minimal so you can build directly on it, while `/demo/website`, `/demo/dashboard`, and `/docs` stay cleanly separated as interactive references.
 - **Type-Safe & Strict**: Configured with TypeScript strict checks (`noUnusedLocals`, `verbatimModuleSyntax`, `erasableSyntaxOnly`) and ESLint.
 
 ---
@@ -32,11 +32,9 @@ boilder-plate/
     ├── config/
     │   └── env.ts                  # Typed wrapper around import.meta.env
     ├── context/                    # ThemeProvider, ToastProvider, AuthProvider
-    ├── data/
-    │   └── portfolio.ts            # Typed portfolio content & skill category groups
     ├── docs/                       # Markdown documentation files rendered at /docs
     ├── hooks/                      # useDebounce, useLocalStorage, useMediaQuery, useFetch...
-    ├── pages/                      # HomePage (+ sections/), DemoHubPage, WebsiteDemoPage, DashboardDemoPage, LoginPage, DocsPage
+    ├── pages/                      # HomePage, DemoHubPage, WebsiteDemoPage, DashboardDemoPage, LoginPage, DocsPage
     ├── routes/                     # Lazy code-split AppRouter & ProtectedRoute
     ├── services/                   # Typed fetch apiClient & ApiError
     ├── styles/
@@ -52,9 +50,11 @@ boilder-plate/
 
 ## How to Get Started
 
-### 1. Install Dependencies
+### 1. Clone & Install Dependencies
 
 ```bash
+git clone https://github.com/nagarajsaravanan/react-ts-ui-boilerplate.git
+cd react-ts-ui-boilerplate
 npm install
 ```
 
