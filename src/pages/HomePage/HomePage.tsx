@@ -33,7 +33,6 @@ const HERO_NAV_ITEMS = [
   { label: 'Awards', href: '#awards' },
   { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
-  { label: 'Documentation', href: '/docs' },
 ]
 
 const RESUME_SOURCE_FILE = 'Nagaraj_R_Senior_Software_Engineer_Resume.pdf'
